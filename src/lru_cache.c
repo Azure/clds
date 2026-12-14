@@ -549,7 +549,7 @@ LRU_CACHE_EVICT_RESULT lru_cache_evict(LRU_CACHE_HANDLE lru_cache, void* key)
             {
                 /*Codes_SRS_LRU_CACHE_13_093: [ If key is not found, lru_cache_evict shall return LRU_CACHE_EVICT_NOT_FOUND. ]*/
                 result = LRU_CACHE_EVICT_NOT_FOUND;
-                LogError("clds_hash_table_remove returned (%" PRI_MU_ENUM ") for key = %p.", MU_ENUM_VALUE(CLDS_HASH_TABLE_REMOVE_RESULT, remove_result), key);
+                LogVerbose("Key = %p not found, nothing to evict.", key);
             }
             else if (remove_result != CLDS_HASH_TABLE_REMOVE_OK)
             {
