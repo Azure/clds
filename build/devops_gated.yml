@@ -25,6 +25,14 @@ parameters:
     - clds_singly_linked_list_perf
     - clds_sorted_list_perf
     - lock_free_set_perf
+  # Int tests that run for minutes (timed chaos tests). Each runs in its own job per flavor, in parallel with the
+  # other tests of the flavor, which leave them out.
+  - name: tests_for_run_int_tests_one_suite
+    type: object
+    default:
+    - clds_hash_table_int
+    - clds_sorted_list_int
+    - lru_cache_int
 
 resources:
   repositories:
@@ -34,7 +42,7 @@ resources:
     type: github
     name: azure/c-build-tools
     endpoint: github.com_azure
-    ref: b948e6fa99b07511093d845966966e8203088296
+    ref: 7f75c20095dd137137b94dcef2a302c6ef5434ee
 
 jobs:
 - template: /pipeline_templates/build_all_flavors.yml@c_build_tools
@@ -47,6 +55,7 @@ jobs:
     # Authenticate NuGet before cmake so vcpkg can read and write its binary cache feed.
     # Without it the JEMALLOC builds rebuild jemalloc from source on every run.
     setup_nuget: true
+    tests_for_run_int_tests_one_suite: ${{ parameters.tests_for_run_int_tests_one_suite }}
 
 - template: /pipeline_templates/run_master_check.yml@c_build_tools
   parameters:
