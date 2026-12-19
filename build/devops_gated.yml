@@ -44,6 +44,9 @@ jobs:
     pool_name_x64: ${{ parameters.pool_name_windows_x64 }}
     pool_name_arm64: ${{ parameters.pool_name_windows_arm64 }}
     arm64_max_stage: ALL
+    # Authenticate NuGet before cmake so vcpkg can read and write its binary cache feed.
+    # Without it the JEMALLOC builds rebuild jemalloc from source on every run.
+    setup_nuget: true
 
 - template: /pipeline_templates/run_master_check.yml@c_build_tools
   parameters:
